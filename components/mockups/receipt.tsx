@@ -33,7 +33,7 @@ export function SaleReceipt({
       )}
     >
       <p className="flex items-center justify-between text-sm text-muted">
-        <Logo className="h-4 text-forest" />
+        <Logo className="h-4 text-brand" />
         {exampleBusiness}
       </p>
       <p className="mt-6 flex items-center gap-3 text-[22px] leading-tight font-semibold tracking-[-0.02em]">

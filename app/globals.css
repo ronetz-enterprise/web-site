@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Charte Ronetz, édition 4. Toutes les couleurs, tailles et coins du site sont ici.
+ * Charte Ronetz, édition 5. Toutes les couleurs, tailles et coins du site sont ici.
  * Un composant n'écrit jamais une couleur : il utilise un de ces noms (bg-brand, text-muted…).
  */
 @theme {
@@ -10,33 +10,33 @@
     sans-serif;
 
   /* Marque */
-  /* Essai : vert clair pour les boutons et les aplats, toujours avec un texte sapin (6,5:1).
-     Le blanc dessus est illisible (2,1:1). Les textes, liens et contours verts sur fond clair
-     prennent `forest`. */
+  /* `brand` est la couleur primaire : boutons, aplats, logo. Le texte posé dessus est toujours
+     `ink` (6,7:1) ; le blanc y est illisible (2,1:1). Un texte, un lien ou un contour vert sur
+     fond clair prend `forest` (5,8:1). */
   --color-brand: #76c741;
   --color-brand-dark: #67b534;
-  --color-forest: #09854f;
-  --color-forest-dark: #076b40;
-  --color-pine: #0b3332;
-  --color-lime: #34ef5a;
+  --color-forest: #327400;
+  --color-forest-dark: #295b0a;
+  --color-pine: #1b3115;
+  --color-lime: #92d463;
   --color-soft: #ddf4c6;
   --color-pale: #f6ffec;
   --color-tint: #eef8e8;
   --color-wash: #e9f7df;
 
   /* Textes, traits et fonds */
-  --color-ink: #0b3332;
-  --color-ink-soft: #33534f;
-  --color-muted: #516866;
-  --color-line: #e3eae6;
-  --color-line-strong: #c9d5cf;
+  --color-ink: #1b3115;
+  --color-ink-soft: #42513d;
+  --color-muted: #5b6757;
+  --color-line: #e5eae4;
+  --color-line-strong: #cdd4cb;
   --color-shell: #f7faf7;
-  --color-on-pine: #b3cbc3;
-  --color-line-pine: #2b514e;
+  --color-on-pine: #bcc9b8;
+  --color-line-pine: #3e4f38;
 
   /* Écrans dessinés */
   --color-chart: #bfe3b0;
-  --color-device: #0a1f1e;
+  --color-device: #151e12;
   --color-alert: #fef3d7;
   --color-on-alert: #8a4b00;
   /* Coins : 4 étiquettes, 6 boutons, 8 panneaux, 12 fenêtres */
@@ -47,7 +47,7 @@
 
   /* Une seule ombre, courte : uniquement pour ce qui passe devant autre chose.
      Une carte posée dans la page n'a qu'un filet. */
-  --shadow-float: 0 1px 2px rgb(11 51 50 / 5%), 0 4px 12px rgb(11 51 50 / 7%);
+  --shadow-float: 0 1px 2px rgb(27 49 21 / 5%), 0 4px 12px rgb(27 49 21 / 7%);
 
   --animate-underline-sweep: underline-sweep 750ms ease;
   @keyframes underline-sweep {
@@ -205,35 +205,35 @@
     position: absolute;
     z-index: 1;
     inset: 0 20px auto;
-    border-top: 1px dashed rgb(11 51 50 / 0.25);
+    border-top: 1px dashed rgb(27 49 21 / 0.25);
   }
 }
 @utility perforation-side {
   &::before {
     inset: 20px auto 20px 0;
     border-top: 0;
-    border-left: 1px dashed rgb(11 51 50 / 0.25);
+    border-left: 1px dashed rgb(27 49 21 / 0.25);
   }
 }
 
 /* Fonds des mises en scène : une lumière verte, jamais un aplat. `stage-motif` ajoute le motif de la charte. */
 @utility stage {
   background:
-    radial-gradient(75% 65% at 100% 100%, #6fcf97, transparent 78%),
+    radial-gradient(75% 65% at 100% 100%, #a3dc7b, transparent 78%),
     radial-gradient(90% 85% at 0% 0%, #fbfff4 10%, transparent 85%),
-    linear-gradient(160deg, #e6f7d3, #bfeab0);
+    linear-gradient(160deg, #e6f7d3, #c6eda9);
 }
 @utility stage-motif {
   background:
     url("/patterns/motif-trait.svg") 0 0 / 252px 228px,
-    radial-gradient(80% 100% at 100% 100%, #bfeaa9, transparent 70%),
+    radial-gradient(80% 100% at 100% 100%, #c6eda9, transparent 70%),
     linear-gradient(140deg, var(--color-pale), var(--color-soft));
 }
 
 /* Contour d'un ticket : posée sur son parent, elle suit les coins mordus. */
 @utility ticket-shadow {
-  filter: drop-shadow(0 0 0.5px rgb(11 51 50 / 0.4))
-    drop-shadow(0 1px 2px rgb(11 51 50 / 0.06));
+  filter: drop-shadow(0 0 0.5px rgb(27 49 21 / 0.4))
+    drop-shadow(0 1px 2px rgb(27 49 21 / 0.06));
 }
 
 @utility wait-* {
