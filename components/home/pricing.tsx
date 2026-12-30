@@ -21,7 +21,7 @@ export function Pricing() {
         </p>
         <Link
           href={links.pricing}
-          className="inline-flex min-h-11 shrink-0 items-center font-medium text-brand underline underline-offset-4"
+          className="inline-flex min-h-11 shrink-0 items-center font-medium text-forest underline underline-offset-4"
         >
           Voir le tarif en détail
         </Link>

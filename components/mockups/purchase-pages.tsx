@@ -20,7 +20,7 @@ import { BigMoney, Glyph, ShowCard } from "./showcase";
 export function PurchaseFrame({ children }: { children: ReactNode }) {
   return (
     <ShowCard className="flex min-h-[450px] flex-1 flex-col p-5 sm:p-6">
-      <p className="mb-5 text-sm font-medium text-brand">
+      <p className="mb-5 text-sm font-medium text-forest">
         Wi-Fi de {exampleBusiness}
       </p>
       {children}
@@ -58,7 +58,7 @@ export function ChooseOffer({
             key={offer.name}
             type="button"
             onClick={() => onChoose(offer)}
-            className="group flex min-h-[78px] items-center justify-between gap-3 rounded-xl border border-line-strong px-4 text-left transition-colors hover:border-brand hover:bg-tint"
+            className="group flex min-h-[78px] items-center justify-between gap-3 rounded-xl border border-line-strong px-4 text-left transition-colors hover:border-forest hover:bg-tint"
           >
             <span>
               <span className="block text-[17px] font-semibold">
@@ -70,7 +70,7 @@ export function ChooseOffer({
               <BigMoney value={offer.price} className="text-2xl" />
               <Glyph
                 name="next"
-                className="size-4 text-muted group-hover:text-brand"
+                className="size-4 text-muted group-hover:text-forest"
               />
             </span>
           </button>
@@ -127,7 +127,7 @@ export function PayOffer({
           <button
             type="button"
             onClick={onPay}
-            className="mt-auto min-h-12 w-full rounded-lg bg-brand font-medium text-white transition-colors hover:bg-brand-dark max-lg:mt-6"
+            className="mt-auto min-h-12 w-full rounded-lg bg-brand font-medium text-ink transition-colors hover:bg-brand-dark max-lg:mt-6"
           >
             Payer {formatFcfa(offer.price)}
           </button>
@@ -195,7 +195,7 @@ export function OperatorList({
                 onClick={() => onChoose(operator)}
                 className={cn(
                   row,
-                  "rounded-xl border border-line-strong transition-colors hover:border-brand hover:bg-tint",
+                  "rounded-xl border border-line-strong transition-colors hover:border-forest hover:bg-tint",
                 )}
               >
                 {content}
@@ -219,7 +219,7 @@ export function AccessReady({
 }) {
   return (
     <>
-      <span className="grid size-12 place-items-center rounded-full bg-brand text-white">
+      <span className="grid size-12 place-items-center rounded-full bg-brand text-ink">
         <Glyph name="tick" className="size-6" />
       </span>
       <div className="mt-4">
@@ -252,12 +252,12 @@ export function AccessReady({
 export function PaymentNotice({ className }: { className?: string }) {
   return (
     <ShowCard className={cn("flex items-center gap-3 p-4", className)}>
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-white">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-ink">
         <Glyph name="tick" className="size-5" />
       </span>
       <p className="font-medium whitespace-nowrap">
         Paiement reçu
-        <span className="block font-semibold text-brand tabular-nums">
+        <span className="block font-semibold text-forest tabular-nums">
           +&nbsp;{formatFcfa(netOf(offers[1].price))}
         </span>
       </p>

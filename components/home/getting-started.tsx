@@ -26,7 +26,7 @@ export function GettingStarted() {
               )}
             >
               <div className="flex items-start justify-between">
-                <span className="text-lg leading-none font-figure text-brand">
+                <span className="text-lg leading-none font-figure text-forest">
                   {index + 1}
                 </span>
                 <ObjectArt

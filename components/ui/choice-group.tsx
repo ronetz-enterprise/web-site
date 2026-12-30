@@ -21,7 +21,7 @@ export function ChoiceGroup<T extends string | number>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-md border border-line-strong bg-white px-2 text-sm font-medium whitespace-nowrap tabular-nums transition-colors hover:border-ink has-checked:border-brand has-checked:bg-tint has-checked:text-brand-dark has-checked:inset-ring has-checked:inset-ring-brand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+            className="flex h-10 flex-1 cursor-pointer items-center justify-center rounded-md border border-line-strong bg-white px-2 text-sm font-medium whitespace-nowrap tabular-nums transition-colors hover:border-ink has-checked:border-forest has-checked:bg-tint has-checked:text-forest-dark has-checked:inset-ring has-checked:inset-ring-forest has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest"
           >
             <input
               type="radio"

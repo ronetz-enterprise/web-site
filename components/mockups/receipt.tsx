@@ -40,7 +40,7 @@ export function SaleReceipt({
         <span
           className={cn(
             "grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300",
-            paid ? "bg-brand text-white" : "bg-tint text-brand",
+            paid ? "bg-brand text-ink" : "bg-tint text-forest",
           )}
         >
           <Glyph name={paid ? "tick" : "access"} className="size-5" />
@@ -65,7 +65,7 @@ export function SaleReceipt({
             value={paid ? netOf(offer.price) : 0}
             className={cn(
               "text-[46px]",
-              paid ? "text-brand" : "text-line-strong",
+              paid ? "text-forest" : "text-line-strong",
             )}
           />
         </p>

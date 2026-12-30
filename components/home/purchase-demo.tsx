@@ -57,7 +57,7 @@ export function PurchaseDemo({
                   onClick={() => setStep(index)}
                   className="group flex min-h-13 w-full items-center gap-3 rounded-lg px-3 text-left text-[15px] text-muted hover:text-ink aria-pressed:bg-tint aria-pressed:font-medium aria-pressed:text-ink"
                 >
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full border border-line-strong text-xs font-medium tabular-nums group-aria-pressed:border-brand group-aria-pressed:bg-brand group-aria-pressed:text-white">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full border border-line-strong text-xs font-medium tabular-nums group-aria-pressed:border-forest group-aria-pressed:bg-brand group-aria-pressed:text-ink">
                     {index + 1}
                   </span>
                   {item}

@@ -5,7 +5,7 @@ const tones = {
   soft: "bg-soft text-ink",
   pale: "bg-pale text-ink",
   white: "bg-white text-ink",
-  brand: "bg-brand text-white",
+  brand: "bg-brand text-ink",
   pine: "bg-pine text-white",
 };
 

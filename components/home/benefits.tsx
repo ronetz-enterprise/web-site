@@ -83,7 +83,7 @@ function Moment({
           </Showcase>
         </div>
         <div className={cn("flex min-w-0 flex-col p-6 lg:p-7", textClassName)}>
-          <p className="text-sm font-medium text-brand tabular-nums">
+          <p className="text-sm font-medium text-forest tabular-nums">
             {item.mark}
           </p>
           <h3 className="mt-1.5 text-lg leading-snug font-semibold text-balance">
