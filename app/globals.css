@@ -1,26 +1,312 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Charte Ronetz, édition 4. Toutes les couleurs, tailles et coins du site sont ici.
+ * Un composant n'écrit jamais une couleur : il utilise un de ces noms (bg-brand, text-muted…).
+ */
+@theme {
+  --font-sans:
+    var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+
+  /* Marque */
+  --color-brand: #09854f;
+  --color-brand-dark: #076b40;
+  --color-pine: #0b3332;
+  --color-lime: #34ef5a;
+  --color-soft: #ddf4c6;
+  --color-pale: #f6ffec;
+  --color-tint: #eef8e8;
+  --color-wash: #e9f7df;
+
+  /* Textes, traits et fonds */
+  --color-ink: #0b3332;
+  --color-ink-soft: #33534f;
+  --color-muted: #516866;
+  --color-line: #e3eae6;
+  --color-line-strong: #c9d5cf;
+  --color-shell: #f7faf7;
+  --color-on-pine: #b3cbc3;
+  --color-line-pine: #2b514e;
+
+  /* Écrans dessinés */
+  --color-chart: #bfe3b0;
+  --color-device: #0a1f1e;
+  --color-alert: #fef3d7;
+  --color-on-alert: #8a4b00;
+  /* Coins : 4 étiquettes, 6 boutons, 8 panneaux, 12 fenêtres */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Une seule ombre, courte : uniquement pour ce qui passe devant autre chose.
+     Une carte posée dans la page n'a qu'un filet. */
+  --shadow-float: 0 1px 2px rgb(11 51 50 / 5%), 0 4px 12px rgb(11 51 50 / 7%);
+
+  --animate-underline-sweep: underline-sweep 750ms ease;
+  @keyframes underline-sweep {
+    0% {
+      transform: scaleX(1);
+      transform-origin: right;
+    }
+    50% {
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+    51% {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    100% {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  @keyframes tear-in {
+    from {
+      opacity: 0;
+      transform: translateX(-36px);
+    }
+  }
+  /*
+   * Entrées, jouées une fois. `wait-*` règle le départ. Seul `transform` bouge,
+   * pour ne pas gêner les classes `translate-*` et `rotate-*`.
+   */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+  /* Le tracé doit porter `pathLength="1"`. */
+  @keyframes draw {
+    from {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* L'ouverture : le ticket est payé, puis la vente arrive chez le gérant. */
+  --animate-story-before: story-hold 2.3s backwards;
+  --animate-story-after: rise 600ms 2.3s var(--ease-enter) backwards;
+  @keyframes story-hold {
+    0%,
+    94% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  --animate-tick: tick 260ms ease-out;
+  @keyframes tick {
+    from {
+      opacity: 0;
+      transform: translateY(0.22em);
+    }
+  }
+
+  /*
+   * Échelle relevée chez Brevo et Stripe : grand titre 40 à 48 px, titres 32 px, texte 16 px,
+   * boutons de 40 à 48 px de haut, graisses de 300 à 600. Ne pas aller au-delà.
+   */
+  --text-display: clamp(1.875rem, 0.75rem + 5.6vw, 3rem);
+  --text-display--line-height: 1.1;
+  --text-headline: clamp(1.625rem, 2.4vw, 2rem);
+  --text-headline--line-height: 1.18;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.3;
+  --font-weight-semibold: 560;
 }
 
+/* `inline` : `--wait` se lit sur l'élément animé, pas à la racine. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --animate-rise: rise 800ms var(--wait, 0ms) var(--ease-enter) backwards;
+  --animate-pop: pop 600ms var(--wait, 0ms) cubic-bezier(0.3, 1.4, 0.5, 1)
+    backwards;
+  --animate-draw: draw 1.4s var(--wait, 0ms) cubic-bezier(0.6, 0, 0.3, 1)
+    backwards;
+  --animate-appear: appear 700ms var(--wait, 0ms) ease-out backwards;
+  --animate-tear-in: tear-in 800ms var(--wait, 0ms)
+    cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Marge du site : 1140 px de contenu au plus, 20 px au moins sur téléphone. */
+@utility px-gutter {
+  padding-inline: max(20px, calc((100vw - 1140px) / 2));
+}
+@utility pl-gutter {
+  padding-left: max(20px, calc((100vw - 1140px) / 2));
+}
+@utility py-section {
+  padding-block: clamp(56px, 6.7vw, 96px);
+}
+
+/* Titres et montants : Archivo à peine resserré, en demi-gras. */
+@utility font-display {
+  font-stretch: 96%;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+@utility font-figure {
+  font-stretch: 88%;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Montants de l'application : plus serrés que ceux du site. */
+@utility font-console {
+  font-stretch: 72%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Le ticket : quatre coins mordus. Posés côte à côte, deux tickets forment une perforation. */
+@utility ticket {
+  --bite: 9px;
+  --hole: #0000 calc(var(--bite) - 0.5px), #000 var(--bite);
+  mask:
+    radial-gradient(circle at 0 0, var(--hole)),
+    radial-gradient(circle at 100% 0, var(--hole)),
+    radial-gradient(circle at 0 100%, var(--hole)),
+    radial-gradient(circle at 100% 100%, var(--hole));
+  mask-composite: intersect;
+}
+
+/* Pointillé entre deux talons : horizontal sur téléphone, vertical quand ils sont côte à côte. */
+@utility perforation {
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 20px auto;
+    border-top: 1px dashed rgb(11 51 50 / 0.25);
+  }
+}
+@utility perforation-side {
+  &::before {
+    inset: 20px auto 20px 0;
+    border-top: 0;
+    border-left: 1px dashed rgb(11 51 50 / 0.25);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fonds des mises en scène : une lumière verte, jamais un aplat. `stage-motif` ajoute le motif de la charte. */
+@utility stage {
+  background:
+    radial-gradient(75% 65% at 100% 100%, #6fcf97, transparent 78%),
+    radial-gradient(90% 85% at 0% 0%, #fbfff4 10%, transparent 85%),
+    linear-gradient(160deg, #e6f7d3, #bfeab0);
+}
+@utility stage-motif {
+  background:
+    url("/patterns/motif-trait.svg") 0 0 / 252px 228px,
+    radial-gradient(80% 100% at 100% 100%, #bfeaa9, transparent 70%),
+    linear-gradient(140deg, var(--color-pale), var(--color-soft));
+}
+
+/* Contour d'un ticket : posée sur son parent, elle suit les coins mordus. */
+@utility ticket-shadow {
+  filter: drop-shadow(0 0 0.5px rgb(11 51 50 / 0.4))
+    drop-shadow(0 1px 2px rgb(11 51 50 / 0.06));
+}
+
+@utility wait-* {
+  --wait: calc(--value(integer) * 1ms);
+}
+
+/* Les enfants entrent l'un après l'autre, à partir de `wait-*`. */
+@utility cascade {
+  & > * {
+    animation: rise 700ms calc(var(--wait, 0ms) + var(--turn, 0) * 110ms)
+      var(--ease-enter) backwards;
+  }
+  & > :nth-child(2) {
+    --turn: 1;
+  }
+  & > :nth-child(3) {
+    --turn: 2;
+  }
+  & > :nth-child(n + 4) {
+    --turn: 3;
+  }
+}
+
+/* Le reçu : bas du papier en dents de scie. */
+@utility receipt {
+  mask: conic-gradient(
+      from -45deg at bottom,
+      #0000,
+      #000 1deg 89deg,
+      #0000 90deg
+    )
+    50% / 12px 100%;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-base text-ink antialiased;
+    overflow-x: clip;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  /* Voir `Reveal` : hors écran, le bloc attend et ses animations aussi. */
+  [data-reveal="wait"] {
+    opacity: 0;
+  }
+  [data-reveal="wait"] * {
+    animation: none !important;
+  }
+  [data-reveal="in"] {
+    animation: rise 800ms var(--wait, 0ms) var(--ease-enter) backwards;
+  }
+  @media print {
+    [data-reveal="wait"] {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal="wait"] {
+      opacity: 1;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }

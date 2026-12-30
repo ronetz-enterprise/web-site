@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site web Ronetz
 
-## Getting Started
-
-First, run the development server:
+Site public de Ronetz : Next.js, React et Tailwind CSS 4.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
+npm run dev    # http://localhost:3000
+npm run build  # version de production
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Où changer quoi
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Pour changer…                       | Ouvrir                            |
+| ----------------------------------- | --------------------------------- |
+| Un texte de la page d'accueil       | `content/home.ts`                 |
+| Le menu, le pied de page, les liens | `content/site.ts`                 |
+| Les chiffres d'exemple des écrans   | `content/examples.ts`             |
+| Une couleur, une taille, un coin    | `app/globals.css` (bloc `@theme`) |
+| L'ordre des sections                | `app/page.tsx`                    |
+| Le taux de commission               | `lib/money.ts`, puis les textes   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Composants
 
-## Learn More
+- `components/ui/` : briques réutilisables partout (bouton, ticket, illustration, section, titre, questions, logo, icônes).
+- `components/mockups/` : écrans simplifiés de l'application et reçu.
+- `components/layout/` : barre du haut et pied de page, communs à toutes les pages.
+- `components/home/` : sections de la page d'accueil, faites avec les briques ci-dessus.
 
-To learn more about Next.js, take a look at the following resources:
+Pour une nouvelle page : créer `app/ma-page/page.tsx` et assembler `Section`, `SectionHeading`, `ButtonLink`…
+Un composant n'écrit jamais une couleur : il utilise un nom de la charte (`bg-brand`, `text-muted`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## L'idée du site
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Le ticket de Wi-Fi, sans le papier. Trois pièces la portent, à réutiliser sur les autres pages :
 
-## Deploy on Vercel
+- `TicketStub` (`components/ui/ticket.tsx`) : un talon. Plusieurs côte à côte, avec `perforation`, forment un ticket à détacher.
+- `Figure` (même fichier) : un montant avec sa devise en petit.
+- `SaleReceipt` (`components/mockups/receipt.tsx`) : le reçu du gérant, qui se remplit pendant l'achat.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Les scènes et objets dessinés viennent de la charte : `Scene` et `ObjectArt` (`components/ui/illustration.tsx`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tailles et espacements
+
+L'échelle est dans `app/globals.css`, relevée sur les sites de Brevo et de Stripe. Grand titre 48 px au plus,
+titres 32 px, texte 15 à 17 px, boutons 40 et 44 px. Rien de plus gras que 560.
+Les mesures des boutons, la carte et le rythme des sections sont adaptés de Tailark (`LICENCES-TIERCES.md`).
+
+## Réglages
+
+Toute adresse extérieure au site passe par une variable d'environnement, lue dans `lib/env.ts`.
+Copier `.env.example` en `.env.local`, ou remplir les mêmes variables chez l'hébergeur.
+S'il en manque une, `npm run build` s'arrête et dit laquelle ; `npm run dev` prévient seulement. Ces adresses sont publiques.
+
+| Variable               | Rôle                                               |
+| ---------------------- | -------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`  | Application des gérants (compte, connexion, tarif) |
+| `NEXT_PUBLIC_SITE_URL` | Adresse du site, pour les partages                 |
+
+## Présentation
+
+- L'ouverture suit un modèle simple : fond pâle uni (`bg-wash`), texte à gauche, écran du gérant à droite.
+- Les écrans sont simplifiés pour la vitrine, jamais photographiés : une image, une idée, trois lignes au plus. `mockups/manager-scenes.tsx` (gérant), `mockups/purchase-pages.tsx` (client).
+- `Showcase` : le fond de couleur avec sa rangée de tickets. `ShowCard` : la carte blanche posée devant (`mockups/showcase.tsx`).
+- Aucun téléphone n'est dessiné sur le site.
+- Ombres : une seule, courte (`shadow-float`), pour ce qui passe devant autre chose. Une carte posée dans la page n'a qu'un filet.
+- `stage` : panneau à lumière verte, réservé aux cartes de « Votre journée » et au calculateur.
+- `ticket-shadow` : contour des tickets découpés, à poser sur l'élément parent du ticket.
+- Entrées : `Reveal` fait entrer un bloc quand il arrive à l'écran ; à l'intérieur, `animate-rise`, `animate-pop`, `animate-draw` et `cascade`, décalés par `wait-*` (en ms).
+- Le mouvement est coupé si l'appareil demande moins d'animations.
