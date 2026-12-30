@@ -33,14 +33,14 @@ export function SaleReceipt({
       )}
     >
       <p className="flex items-center justify-between text-sm text-muted">
-        <Logo className="h-4 text-brand" />
+        <Logo className="h-4 text-forest" />
         {exampleBusiness}
       </p>
       <p className="mt-6 flex items-center gap-3 text-[22px] leading-tight font-semibold tracking-[-0.02em]">
         <span
           className={cn(
             "grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300",
-            paid ? "bg-brand text-white" : "bg-tint text-brand",
+            paid ? "bg-brand text-ink" : "bg-tint text-forest",
           )}
         >
           <Glyph name={paid ? "tick" : "access"} className="size-5" />
@@ -65,7 +65,7 @@ export function SaleReceipt({
             value={paid ? netOf(offer.price) : 0}
             className={cn(
               "text-[46px]",
-              paid ? "text-brand" : "text-line-strong",
+              paid ? "text-forest" : "text-line-strong",
             )}
           />
         </p>

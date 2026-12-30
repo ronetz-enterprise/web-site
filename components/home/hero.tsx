@@ -53,7 +53,7 @@ function ManagerScreens() {
       className="relative mx-auto w-full max-w-[640px] sm:h-[512px] lg:max-xl:h-[440px]"
     >
       <div className="absolute top-0 left-0 h-[250px] w-[270px] overflow-hidden rounded-2xl bg-brand animate-pop wait-150 max-sm:hidden">
-        <div className="size-full bg-[url(/patterns/motif-trait.svg)] bg-[length:252px_228px] opacity-60 brightness-0 invert" />
+        <div className="size-full bg-[url(/patterns/motif-trait.svg)] bg-[length:252px_228px] opacity-20 brightness-0" />
       </div>
       <ConsoleTodos className="animate-rise wait-600 absolute top-7 left-14 w-[330px] [zoom:0.86] max-sm:hidden lg:max-xl:[zoom:0.72]" />
       <p className="flex animate-rise wait-1600 items-center gap-3 rounded-xl bg-white px-4 py-2.5 text-[13px] max-sm:mb-3 max-sm:justify-between sm:absolute sm:top-[116px] sm:right-2 lg:max-xl:hidden">

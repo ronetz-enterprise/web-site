@@ -3,11 +3,12 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 const variants = {
-  primary: "border-brand bg-brand text-white hover:bg-brand-dark",
+  primary:
+    "border-brand bg-brand text-ink hover:border-brand-dark hover:bg-brand-dark",
   secondary: "border-line-strong bg-white text-ink hover:bg-tint",
   /** Sur un fond de couleur. */
   inverse:
-    "border-white bg-white text-brand-dark hover:bg-tint focus-visible:outline-white",
+    "border-white bg-white text-forest-dark hover:bg-tint focus-visible:outline-white",
 };
 
 const sizes = {

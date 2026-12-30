@@ -10,8 +10,13 @@
     sans-serif;
 
   /* Marque */
-  --color-brand: #09854f;
-  --color-brand-dark: #076b40;
+  /* Essai : vert clair pour les boutons et les aplats, toujours avec un texte sapin (6,5:1).
+     Le blanc dessus est illisible (2,1:1). Les textes, liens et contours verts sur fond clair
+     prennent `forest`. */
+  --color-brand: #76c741;
+  --color-brand-dark: #67b534;
+  --color-forest: #09854f;
+  --color-forest-dark: #076b40;
   --color-pine: #0b3332;
   --color-lime: #34ef5a;
   --color-soft: #ddf4c6;
@@ -278,7 +283,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-forest);
     outline-offset: 2px;
   }
   /* Voir `Reveal` : hors écran, le bloc attend et ses animations aussi. */

@@ -52,7 +52,7 @@ export function ConsoleTodos({ className }: { className?: string }) {
       {todos.map((todo) => (
         <div key={todo.action} className="mt-3.5">
           <p>{todo.text}</p>
-          <p className="mt-1.5 font-medium text-brand">{todo.action}</p>
+          <p className="mt-1.5 font-medium text-forest">{todo.action}</p>
         </div>
       ))}
     </div>
@@ -75,7 +75,7 @@ function Sidebar() {
             key={item.label}
             className={cn(
               "flex h-9 items-center gap-2",
-              index === 0 && "font-semibold text-brand",
+              index === 0 && "font-semibold text-forest",
             )}
           >
             <Glyph name={item.icon} />
@@ -156,7 +156,7 @@ function DayChart() {
   const nowX = (lastHour / 24) * 640;
 
   return (
-    <svg viewBox="0 0 640 172" className="mt-6 w-full text-brand">
+    <svg viewBox="0 0 640 172" className="mt-6 w-full text-forest">
       <path d={`M0 ${base}H640`} className="stroke-line" />
       <path
         d={`M0 ${base}L${dayCurve.map(point).join("L")}`}

@@ -15,7 +15,7 @@ export function ArrowLink({
     <Link
       href={href}
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-brand",
+        "group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-forest",
         className,
       )}
     >

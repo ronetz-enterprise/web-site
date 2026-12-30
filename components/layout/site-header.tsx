@@ -59,7 +59,7 @@ export function SiteHeader() {
         <Link
           href="/"
           onClick={close}
-          className="flex min-h-11 flex-1 items-center text-brand lg:flex-none"
+          className="flex min-h-11 flex-1 items-center text-forest lg:flex-none"
         >
           <Logo label="ronetz, accueil" className="h-5" />
         </Link>

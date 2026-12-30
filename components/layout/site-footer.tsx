@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer className="px-gutter border-t border-line bg-shell grid grid-cols-2 gap-8 pt-12 pb-14 text-sm sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
       <div className="col-span-2 sm:col-span-1">
-        <Logo className="h-[22px] text-brand" />
+        <Logo className="h-[22px] text-forest" />
         <p className="mt-3.5 max-w-[22em] text-sm text-muted">
           Vente d’accès Wi‑Fi par Mobile Money, au Cameroun.
         </p>

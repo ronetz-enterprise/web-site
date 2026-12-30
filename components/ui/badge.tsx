@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const tones = {
-  ok: "bg-soft text-brand-dark",
+  ok: "bg-soft text-forest-dark",
   alert: "bg-alert text-on-alert",
 };
 

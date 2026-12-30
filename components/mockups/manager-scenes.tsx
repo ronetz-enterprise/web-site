@@ -36,14 +36,14 @@ export function SalesList({ className }: { className?: string }) {
     <ul className={cn("cascade divide-y divide-line wait-250", className)}>
       {recentSales.map(({ time, offer }) => (
         <li key={time} className="flex items-center gap-3 py-3 last:pb-0">
-          <span className="grid size-9 place-items-center rounded-lg bg-tint text-brand">
+          <span className="grid size-9 place-items-center rounded-lg bg-tint text-forest">
             <Glyph name="access" className="size-[18px]" />
           </span>
           <span className="flex-1">
             <span className="block font-medium">{offer.name}</span>
             <span className="text-[13px] text-muted">{time}</span>
           </span>
-          <span className="font-semibold whitespace-nowrap text-brand tabular-nums">
+          <span className="font-semibold whitespace-nowrap text-forest tabular-nums">
             +&nbsp;{formatFcfa(netOf(offer.price))}
           </span>
         </li>
@@ -60,7 +60,7 @@ export function WithdrawScene() {
       <p className="mt-2">
         <BigMoney value={30000} />
       </p>
-      <p className="mt-5 flex animate-rise items-center gap-3 rounded-xl border-2 wait-200 border-brand p-3 font-medium">
+      <p className="mt-5 flex animate-rise items-center gap-3 rounded-xl border-2 wait-200 border-forest p-3 font-medium">
         <OperatorLogo operator={operators[0]} size={36} />
         <span className="flex-1">
           {operators[0].name}
@@ -68,11 +68,11 @@ export function WithdrawScene() {
             6 77 11 22 33
           </span>
         </span>
-        <span className="grid size-5 animate-pop place-items-center rounded-full bg-brand text-white wait-650">
+        <span className="grid size-5 animate-pop place-items-center rounded-full bg-brand text-ink wait-650">
           <Glyph name="tick" className="size-3.5" />
         </span>
       </p>
-      <p className="mt-4 grid h-12 animate-rise wait-320 place-items-center rounded-lg bg-brand font-medium text-white">
+      <p className="mt-4 grid h-12 animate-rise wait-320 place-items-center rounded-lg bg-brand font-medium text-ink">
         Demander le retrait
       </p>
     </ShowCard>
@@ -90,7 +90,7 @@ export function PlacesScene() {
             <span
               className={cn(
                 "grid size-10 place-items-center rounded-full",
-                online ? "bg-tint text-brand" : "bg-alert text-on-alert",
+                online ? "bg-tint text-forest" : "bg-alert text-on-alert",
               )}
             >
               <Glyph name="router" className="size-5" />
@@ -99,7 +99,7 @@ export function PlacesScene() {
             <span
               className={cn(
                 "text-sm font-medium whitespace-nowrap",
-                online ? "text-brand" : "text-on-alert",
+                online ? "text-forest" : "text-on-alert",
               )}
             >
               {online ? "En ligne" : "Ne répond plus"}
@@ -125,9 +125,9 @@ export function PriceScene() {
         </span>
       </div>
       <p className="mt-5 text-muted">Votre prix</p>
-      <p className="mt-2 flex animate-rise items-center justify-between rounded-xl border-2 wait-200 border-brand py-3 pr-3 pl-4">
+      <p className="mt-2 flex animate-rise items-center justify-between rounded-xl border-2 wait-200 border-forest py-3 pr-3 pl-4">
         <BigMoney value={offer.price} className="text-[30px]" />
-        <span className="grid size-9 place-items-center rounded-lg bg-tint text-brand">
+        <span className="grid size-9 place-items-center rounded-lg bg-tint text-forest">
           <Glyph name="unfold" className="size-[18px]" />
         </span>
       </p>
@@ -160,7 +160,7 @@ export function EveningScene({ className }: { className?: string }) {
       ))}
       <p className="mt-1 border-t border-line pt-3.5 font-medium">Pour vous</p>
       <p className="mt-2">
-        <BigMoney value={today.revenue} className="text-[32px] text-brand" />
+        <BigMoney value={today.revenue} className="text-[32px] text-forest" />
       </p>
     </ShowCard>
   );

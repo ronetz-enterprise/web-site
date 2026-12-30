@@ -41,7 +41,7 @@ export function EarningsCalculator() {
             max={100}
             value={sales}
             onChange={(event) => setSales(Number(event.target.value))}
-            className="block h-11 w-full cursor-pointer accent-brand"
+            className="block h-11 w-full cursor-pointer accent-forest"
           />
         </label>
         <p className="mt-2 text-sm text-muted">

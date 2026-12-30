@@ -14,7 +14,7 @@ export function Accordion({
           open={index === 0}
           className="group border-b border-line"
         >
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium hover:text-brand [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium hover:text-forest [&::-webkit-details-marker]:hidden">
             {question}
             <Icon
               name="plus"
